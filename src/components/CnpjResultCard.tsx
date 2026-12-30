@@ -191,19 +191,36 @@ export function CnpjResultCard({ resultado, consultadoEm }: CnpjResultCardProps)
         </p>
         {resultado.inscricoes_estaduais && resultado.inscricoes_estaduais.length > 0 ? (
           <div className="flex gap-2 flex-wrap print:flex-col print:gap-1">
-            {resultado.inscricoes_estaduais.map((ie, idx) => (
-              <span
-                key={`${ie.estado?.sigla ?? 'UF'}-${ie.inscricao_estadual}-${idx}`}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md border ${
-                  ie.ativo
-                    ? 'bg-green-50 text-green-700 border-green-200'
-                    : 'bg-red-50 text-red-700 border-red-200'
-                } print:bg-white print:text-black print:border-none print:p-0 print:text-sm`}
-              >
-                <strong>{ie.estado?.sigla ?? 'UF'}:</strong> {ie.inscricao_estadual} (
-                {ie.ativo ? 'Ativa' : 'Inativa'})
-              </span>
-            ))}
+            {resultado.inscricoes_estaduais.map((ie, idx) => {
+              const ieNumeros = ie.inscricao_estadual.replace(/\D/g, '');
+              const uf = ie.estado?.sigla ?? 'UF';
+
+              return (
+                <div
+                  key={`${uf}-${ie.inscricao_estadual}-${idx}`}
+                  className={`inline-flex items-center gap-2 px-2.5 py-1 text-xs font-medium rounded-md border ${
+                    ie.ativo
+                      ? 'bg-green-50 text-green-700 border-green-200'
+                      : 'bg-red-50 text-red-700 border-red-200'
+                  } print:bg-white print:text-black print:border-none print:p-0 print:text-sm`}
+                >
+                  <span>
+                    <strong>{uf}:</strong> {ie.inscricao_estadual} (
+                    {ie.ativo ? 'Ativa' : 'Inativa'})
+                  </span>
+                  {ieNumeros && (
+                    <CopyButton
+                      text={ieNumeros}
+                      label="Copiar nº"
+                      copiedLabel="Copiado!"
+                      title="Copiar apenas os números da inscrição estadual"
+                      ariaLabel={`Copiar apenas os números da inscrição estadual ${uf}`}
+                      compact
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         ) : (
           <p className="text-sm text-gray-500 italic print:text-black">

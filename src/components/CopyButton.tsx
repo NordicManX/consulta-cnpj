@@ -7,6 +7,8 @@ interface CopyButtonProps {
   label?: string;
   copiedLabel?: string;
   ariaLabel?: string;
+  title?: string;
+  compact?: boolean;
   className?: string;
 }
 
@@ -15,6 +17,8 @@ export function CopyButton({
   label = 'Copiar',
   copiedLabel = 'Copiado!',
   ariaLabel,
+  title,
+  compact = false,
   className = '',
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -57,11 +61,16 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
+      title={title}
       aria-label={ariaLabel || label}
-      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer print:hidden ${
+      className={`inline-flex items-center gap-1 rounded-md font-medium transition-colors cursor-pointer print:hidden ${
+        compact ? 'px-1.5 py-0.5 text-[11px]' : 'gap-1.5 px-2.5 py-1 text-xs'
+      } ${
         copied
           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-          : 'bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200 hover:text-gray-800'
+          : compact
+            ? 'bg-white/80 text-gray-700 border border-gray-300/80 hover:bg-white hover:text-gray-900'
+            : 'bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200 hover:text-gray-800'
       } ${className}`}
     >
       {copied ? (
