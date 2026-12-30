@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Consulta CNPJ",
-  description: "Desenvolvido por Nordic-Tech",
+  title: "Consulta CNPJ | Nordic-Tech",
+  description:
+    "Consulta rápida de dados cadastrais, CNAE, endereço, inscrições estaduais e quadro societário (QSA) de empresas brasileiras.",
 };
 
 export default function RootLayout({
